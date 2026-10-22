@@ -99,7 +99,7 @@ export function Header() {
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.3 }}
-            className="lg:hidden bg-primary-dark/95 backdrop-blur-xl border-b border-primary-light/10 max-h-[calc(100vh-56px)] overflow-y-auto"
+            className="lg:hidden bg-primary-dark/95 backdrop-blur-xl border-b border-primary-light/20 shadow-2xl max-h-[calc(100vh-56px)] overflow-y-auto"
           >
             <nav className="container py-4 sm:py-6 flex flex-col gap-2">
               {navLinks.map((link, index) => (
@@ -115,10 +115,10 @@ export function Header() {
                   {link.label}
                 </motion.a>
               ))}
-              <div className="flex flex-col gap-3 pt-4 mt-2 border-t border-primary-foreground/10">
+              <div className="grid grid-cols-2 gap-3 pt-4 mt-2 pb-2 border-t border-primary-foreground/10">
                 <Button 
                   variant="outline" 
-                  className="justify-center bg-transparent border-2 border-primary-foreground text-primary-foreground font-semibold hover:bg-primary-foreground hover:text-primary w-full min-h-[44px]"
+                  className="justify-center bg-transparent border-2 border-primary-foreground text-primary-foreground font-semibold hover:bg-primary-foreground hover:text-primary w-full min-h-[48px]"
                   asChild
                 >
                   <a href="https://avaluz.app/auth/signin">Login</a>
@@ -127,7 +127,7 @@ export function Header() {
                   className="justify-center bg-accent hover:bg-accent/90 text-accent-foreground w-full min-h-[48px] font-semibold" 
                   asChild
                 >
-                  <a href="https://avaluz.app/auth/signin">Criar conta grátis</a>
+                  <a href="https://avaluz.app/auth/signin">Criar conta</a>
                 </Button>
               </div>
             </nav>
