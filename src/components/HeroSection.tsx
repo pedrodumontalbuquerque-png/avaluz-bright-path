@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import { ArrowDown, ArrowRight, FileText } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import demoVideo from "@/assets/avaluz-demo.webm";
+import demoVideo from "@/assets/avaluz-demo.mp4";
 import demoPoster from "@/assets/avaluz-capa.webp";
 
 export function HeroSection() {
