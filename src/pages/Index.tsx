@@ -1,4 +1,6 @@
-import { Helmet } from "react-helmet";
+import { Seo } from "@/components/Seo";
+import { LearnSection } from "@/components/LearnSection";
+import { APP_URL, SITE_URL, ORG_ID, SOFTWARE_ID, WEBSITE_ID, organizationSchema, websiteSchema } from "@/lib/seo";
 import { Header } from "@/components/Header";
 import { HeroSection } from "@/components/HeroSection";
 import { HowItWorks } from "@/components/HowItWorks";
@@ -13,7 +15,6 @@ import { Footer } from "@/components/Footer";
 
 
 const faqSchema = {
-  "@context": "https://schema.org",
   "@type": "FAQPage",
   "mainEntity": [
     {
@@ -75,25 +76,58 @@ const faqSchema = {
   ]
 };
 
+
+const monthly = (price: string) => ({
+  "@type": "UnitPriceSpecification",
+  price,
+  priceCurrency: "BRL",
+  billingDuration: "P1M",
+  unitCode: "MON",
+});
+
+// Valores e planos espelham a seção de preços (PricingSection). Atualize os dois juntos.
+const homeSchema = [
+  organizationSchema,
+  websiteSchema,
+  {
+    "@type": "SoftwareApplication",
+    "@id": SOFTWARE_ID,
+    name: "AvaLuz",
+    applicationCategory: "BusinessApplication",
+    operatingSystem: "Web",
+    inLanguage: "pt-BR",
+    url: `${SITE_URL}/`,
+    description:
+      "Plataforma de avaliação imobiliária para corretores: avaliação de imóveis em segundos, valor de aluguel, estudo de mercado (CMA) com comparativos por m² e relatório profissional em PDF.",
+    provider: { "@id": ORG_ID },
+    offers: [
+      { "@type": "Offer", name: "Grátis", price: "0", priceCurrency: "BRL", url: APP_URL, description: "Valor do imóvel e valor do aluguel para experimentar" },
+      { "@type": "Offer", name: "Profissional", price: "97", priceCurrency: "BRL", url: APP_URL, priceSpecification: monthly("97"), description: "80 créditos mensais para corretores ativos" },
+      { "@type": "Offer", name: "Broker", price: "497.90", priceCurrency: "BRL", url: APP_URL, priceSpecification: monthly("497.90"), description: "500 créditos mensais para time de até 8 pessoas" },
+      { "@type": "Offer", name: "Imobiliária", price: "997", priceCurrency: "BRL", url: APP_URL, priceSpecification: monthly("997"), description: "1.200 créditos mensais para equipes de até 15 pessoas" },
+    ],
+  },
+  {
+    "@type": "WebPage",
+    "@id": `${SITE_URL}/#webpage`,
+    url: `${SITE_URL}/`,
+    name: "AvaLuz | Avaliação de Imóveis Online e CMA para Corretores",
+    isPartOf: { "@id": WEBSITE_ID },
+    about: { "@id": SOFTWARE_ID },
+    inLanguage: "pt-BR",
+  },
+  faqSchema,
+];
+
 const Index = () => {
   return (
     <>
-      <Helmet>
-        <title>AvaLuz | Avaliação Imobiliária em Segundos + Estudo de Mercado (CMA)</title>
-        <meta 
-          name="description" 
-          content="AvaLuz: avaliação de imóveis em segundos, estudo de mercado (CMA) e relatório em PDF. Para corretores e imobiliárias. Teste grátis." 
-        />
-        <meta name="keywords" content="avaluz, avaliação imobiliária, avaliação de imóvel, estudo de mercado imobiliário, CMA, análise comparativa de mercado, relatório de avaliação, precificação de imóvel, ferramenta para corretores, relatório PDF, valor de aluguel" />
-        <meta property="og:title" content="AvaLuz | Avaliação Imobiliária em Segundos + Estudo de Mercado (CMA)" />
-        <meta property="og:description" content="Avaliação de imóveis em segundos, estudo de mercado (CMA) e relatório profissional em PDF. Ferramenta essencial para corretores." />
-        <meta property="og:type" content="website" />
-        <meta property="og:url" content="https://avaluz.com.br/" />
-        <link rel="canonical" href="https://avaluz.com.br/" />
-        <script type="application/ld+json">
-          {JSON.stringify(faqSchema)}
-        </script>
-      </Helmet>
+      <Seo
+        title="Avaliação de Imóveis Online e CMA para Corretores | AvaLuz"
+        description="Faça avaliação de imóveis em segundos: valor de venda e aluguel, estudo de mercado (CMA) e relatório em PDF para corretores e imobiliárias. Comece grátis."
+        path="/"
+        jsonLd={homeSchema}
+      />
       
       <div className="min-h-screen">
         <Header />
@@ -105,6 +139,7 @@ const Index = () => {
           <TestimonialsSection />
           <PricingSection />
           <GlossarySection />
+          <LearnSection />
           <FAQSection />
           <CTASection />
         </main>

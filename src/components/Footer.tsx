@@ -1,23 +1,25 @@
-import { Facebook, Instagram, Linkedin, Twitter } from "lucide-react";
+import { Instagram } from "lucide-react";
 import { Link } from "react-router-dom";
-import avaluzLogo from "@/assets/avaluz-logo.png";
+import avaluzLogo from "@/assets/avaluz-logo.webp";
 
 const footerLinks = {
   produto: [
-    { label: "Como Funciona", href: "#como-funciona" },
-    { label: "Benefícios", href: "#beneficios" },
-    { label: "Planos", href: "#planos" },
-    { label: "FAQ", href: "#faq" },
+    { label: "Como Funciona", href: "/#como-funciona", isRoute: true },
+    { label: "Benefícios", href: "/#beneficios", isRoute: true },
+    { label: "Planos", href: "/#planos", isRoute: true },
+    { label: "FAQ", href: "/#faq", isRoute: true },
   ],
   recursos: [
-    { label: "Avaliação de Imóvel", href: "/recursos", isRoute: true },
-    { label: "O que é CMA", href: "/recursos", isRoute: true },
-    { label: "Precificação de Imóveis", href: "/recursos", isRoute: true },
-    { label: "Relatório em PDF", href: "/recursos", isRoute: true },
+    { label: "Como avaliar um imóvel", href: "/recursos/como-avaliar-um-imovel", isRoute: true },
+    { label: "O que é CMA", href: "/recursos/o-que-e-cma", isRoute: true },
+    { label: "Como precificar um imóvel", href: "/recursos/como-precificar-um-imovel", isRoute: true },
+    { label: "Relatório em PDF", href: "/recursos/relatorio-de-avaliacao-imobiliaria-pdf", isRoute: true },
+    { label: "PTAM", href: "/recursos/ptam-parecer-tecnico-de-avaliacao-mercadologica", isRoute: true },
+    { label: "Valor do aluguel", href: "/recursos/como-calcular-valor-do-aluguel", isRoute: true },
   ],
   empresa: [
     { label: "Contato", href: "/contato", isRoute: true },
-    { label: "Recursos e Blog", href: "/recursos", isRoute: true },
+    { label: "Guias e Blog", href: "/recursos", isRoute: true },
   ],
   legal: [
     { label: "Termos de Uso", href: "/termos", isRoute: true },
@@ -27,10 +29,7 @@ const footerLinks = {
 };
 
 const socialLinks = [
-  { icon: Facebook, href: "#", label: "Facebook" },
   { icon: Instagram, href: "https://www.instagram.com/avaluzbrasil/", label: "Instagram" },
-  { icon: Linkedin, href: "#", label: "LinkedIn" },
-  { icon: Twitter, href: "#", label: "Twitter" },
 ];
 
 export function Footer() {
@@ -42,13 +41,15 @@ export function Footer() {
         <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-5 lg:grid-cols-6 gap-6 sm:gap-8 lg:gap-10">
           {/* Brand */}
           <div className="col-span-2 md:col-span-2 mb-4 lg:mb-0">
-            <a href="/" className="flex items-center mb-4 group" aria-label="AvaLuz - Ir para página inicial">
+            <Link to="/" className="flex items-center mb-4 group" aria-label="AvaLuz - Ir para página inicial">
               <img 
                 src={avaluzLogo} 
                 alt="AvaLuz - Plataforma de Avaliação Imobiliária" 
                 className="h-12 sm:h-[60px] w-auto object-contain brightness-0 invert transition-all duration-300 group-hover:opacity-80" 
+                width={60}
+                height={60}
               />
-            </a>
+            </Link>
             <p className="text-primary-foreground/60 text-xs sm:text-sm leading-relaxed max-w-xs mb-2">
               <strong>AvaLuz</strong> é a luz do mercado imobiliário.
             </p>
@@ -61,6 +62,8 @@ export function Footer() {
                 <a
                   key={social.label}
                   href={social.href}
+                  target="_blank"
+                  rel="noopener noreferrer me"
                   aria-label={`AvaLuz no ${social.label}`}
                   className="w-9 h-9 sm:w-10 sm:h-10 rounded-lg bg-primary-foreground/10 flex items-center justify-center hover:bg-accent/20 hover:text-accent transition-all duration-300 group border border-primary-foreground/10"
                 >
@@ -72,7 +75,7 @@ export function Footer() {
 
           {/* Produto */}
           <nav aria-label="Links do Produto">
-            <h4 className="font-heading font-semibold mb-3 sm:mb-4 text-primary-foreground text-sm sm:text-base">Produto</h4>
+            <h3 className="font-heading font-semibold mb-3 sm:mb-4 text-primary-foreground text-sm sm:text-base">Produto</h3>
             <ul className="space-y-2 sm:space-y-3">
               {footerLinks.produto.map((link) => (
                 <li key={link.label}>
@@ -86,7 +89,7 @@ export function Footer() {
 
           {/* Recursos */}
           <nav aria-label="Links de Recursos">
-            <h4 className="font-heading font-semibold mb-3 sm:mb-4 text-primary-foreground text-sm sm:text-base">Recursos</h4>
+            <h3 className="font-heading font-semibold mb-3 sm:mb-4 text-primary-foreground text-sm sm:text-base">Recursos</h3>
             <ul className="space-y-2 sm:space-y-3">
               {footerLinks.recursos.map((link) => (
                 <li key={link.label}>
@@ -106,7 +109,7 @@ export function Footer() {
 
           {/* Empresa */}
           <nav aria-label="Links da Empresa">
-            <h4 className="font-heading font-semibold mb-3 sm:mb-4 text-primary-foreground text-sm sm:text-base">Empresa</h4>
+            <h3 className="font-heading font-semibold mb-3 sm:mb-4 text-primary-foreground text-sm sm:text-base">Empresa</h3>
             <ul className="space-y-2 sm:space-y-3">
               {footerLinks.empresa.map((link) => (
                 <li key={link.label}>
@@ -126,7 +129,7 @@ export function Footer() {
 
           {/* Legal */}
           <nav aria-label="Links Legais">
-            <h4 className="font-heading font-semibold mb-3 sm:mb-4 text-primary-foreground text-sm sm:text-base">Legal</h4>
+            <h3 className="font-heading font-semibold mb-3 sm:mb-4 text-primary-foreground text-sm sm:text-base">Legal</h3>
             <ul className="space-y-2 sm:space-y-3">
               {footerLinks.legal.map((link) => (
                 <li key={link.label}>

@@ -1,4 +1,4 @@
-import { Helmet } from "react-helmet";
+import { Seo } from "@/components/Seo";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { ArrowLeft } from "lucide-react";
@@ -8,10 +8,7 @@ import { Button } from "@/components/ui/button";
 const Termos = () => {
   return (
     <>
-      <Helmet>
-        <title>Termos de Uso | AvaLuz</title>
-        <meta name="description" content="Termos de Uso da plataforma AvaLuz - Avaliações Imobiliárias com IA" />
-      </Helmet>
+      <Seo title="Termos de Uso | AvaLuz" description="Termos de Uso da plataforma AvaLuz: descrição do serviço, regras de uso, limitação de responsabilidade, pagamentos e cancelamentos." path="/termos" />
       
       <div className="min-h-screen bg-background">
         <Header />

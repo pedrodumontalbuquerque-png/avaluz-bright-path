@@ -386,6 +386,7 @@ export function PricingSection() {
               <Switch
                 checked={isYearly}
                 onCheckedChange={setIsYearly}
+                aria-label="Alternar entre cobrança mensal e anual"
                 className="data-[state=checked]:bg-accent"
               />
               <span className={`text-sm font-medium transition-colors ${isYearly ? "text-primary" : "text-muted-foreground"}`}>

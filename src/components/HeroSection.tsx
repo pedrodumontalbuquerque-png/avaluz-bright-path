@@ -20,10 +20,9 @@ export function HeroSection() {
       <div className="container relative z-10">
         <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 xl:gap-16 items-center">
           {/* Text Content */}
+          {/* initial={false}: H1 e texto já nascem visíveis no HTML prerenderizado (melhor LCP e leitura por bots) */}
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
+            initial={false}
             className="text-center lg:text-left order-1"
           >
             {/* Badge */}
@@ -135,7 +134,7 @@ export function HeroSection() {
                 controls
                 poster={demoPoster}
                 playsInline
-                preload="metadata"
+                preload="none"
                 aria-label="Demonstração da plataforma AvaLuz"
                 className="w-full aspect-video object-cover bg-primary-dark"
               />

@@ -1,4 +1,4 @@
-import { Helmet } from "react-helmet";
+import { Seo } from "@/components/Seo";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { motion } from "framer-motion";
@@ -27,14 +27,7 @@ export default function Contato() {
 
   return (
     <>
-      <Helmet>
-        <title>Contato | AvaLuz - Avaliação Imobiliária</title>
-        <meta 
-          name="description" 
-          content="Entre em contato com a AvaLuz. Tire dúvidas sobre avaliação imobiliária, estudo de mercado (CMA) e relatórios em PDF para corretores." 
-        />
-        <link rel="canonical" href="https://avaluz.com.br/contato" />
-      </Helmet>
+      <Seo title="Contato | AvaLuz: Fale com a Gente" description="Fale com a AvaLuz: tire dúvidas sobre avaliação imobiliária, estudo de mercado (CMA), planos e relatórios em PDF para corretores e imobiliárias." path="/contato" />
       
       <div className="min-h-screen bg-background">
         <Header />

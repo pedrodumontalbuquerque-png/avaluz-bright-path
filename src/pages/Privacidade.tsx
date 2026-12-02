@@ -1,4 +1,4 @@
-import { Helmet } from "react-helmet";
+import { Seo } from "@/components/Seo";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { ArrowLeft } from "lucide-react";
@@ -8,10 +8,7 @@ import { Button } from "@/components/ui/button";
 const Privacidade = () => {
   return (
     <>
-      <Helmet>
-        <title>Política de Privacidade | AvaLuz</title>
-        <meta name="description" content="Política de Privacidade da plataforma AvaLuz - Avaliações Imobiliárias com IA" />
-      </Helmet>
+      <Seo title="Política de Privacidade e LGPD | AvaLuz" description="Como a AvaLuz coleta, usa e protege seus dados pessoais, em conformidade com a LGPD, e como solicitar revisão ou exclusão." path="/privacidade" />
       
       <div className="min-h-screen bg-background">
         <Header />

@@ -104,6 +104,7 @@ export function TestimonialsSection() {
         {[...testimonials, ...testimonials].map((testimonial, index) => (
           <motion.div
             key={`${testimonial.id}-${index}`}
+            aria-hidden={index >= testimonials.length ? true : undefined}
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1 }}
             viewport={{ once: true }}
