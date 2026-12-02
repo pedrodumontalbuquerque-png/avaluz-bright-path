@@ -183,6 +183,35 @@ export default function Contato() {
                 </form>
               </motion.div>
             </div>
+
+            <section className="mt-16 border-t border-border pt-12" aria-labelledby="contato-duvidas">
+              <h2 id="contato-duvidas" className="text-2xl sm:text-3xl font-heading font-bold text-foreground mb-3">
+                Antes de escrever, veja se já respondemos
+              </h2>
+              <p className="text-muted-foreground leading-relaxed mb-8 max-w-3xl">
+                A AvaLuz é uma plataforma de avaliação imobiliária para corretores e imobiliárias: você informa os dados do imóvel e recebe valor de venda, valor de aluguel, estudo de mercado (CMA) e um relatório profissional em PDF. Estas são as dúvidas mais comuns que chegam ao nosso atendimento, com o caminho mais rápido para cada uma. Se a sua não estiver aqui, use o formulário acima: lemos todas as mensagens e respondemos pelo e-mail informado. Para propostas comerciais, parcerias e planos sob medida para imobiliárias, escreva direto para comercial@avaluz.com.br.
+              </p>
+              <div className="grid gap-6 md:grid-cols-3">
+                <div>
+                  <h3 className="font-heading font-semibold text-foreground mb-2">Quero conhecer os planos</h3>
+                  <p className="text-muted-foreground text-sm leading-relaxed">
+                    Há um plano gratuito para experimentar e planos mensais para corretores, times e imobiliárias. Veja valores e créditos em <a href="/#planos" className="text-primary hover:underline">planos e preços</a>.
+                  </p>
+                </div>
+                <div>
+                  <h3 className="font-heading font-semibold text-foreground mb-2">Quero aprender a avaliar</h3>
+                  <p className="text-muted-foreground text-sm leading-relaxed">
+                    Os <a href="/recursos" className="text-primary hover:underline">guias de avaliação imobiliária</a> explicam o que é CMA, como precificar um imóvel, calcular o aluguel e montar um relatório em PDF.
+                  </p>
+                </div>
+                <div>
+                  <h3 className="font-heading font-semibold text-foreground mb-2">Tenho uma conta e preciso de ajuda</h3>
+                  <p className="text-muted-foreground text-sm leading-relaxed">
+                    Escreva para contato@avaluz.com.br contando o que aconteceu. Respondemos em dias úteis, de segunda a sexta, das 9h às 18h, em média em até 24 horas úteis.
+                  </p>
+                </div>
+              </div>
+            </section>
           </div>
         </main>
         <Footer />

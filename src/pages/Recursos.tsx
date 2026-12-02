@@ -56,6 +56,18 @@ export default function Recursos() {
               </p>
             </div>
 
+            <section className="mb-12 max-w-3xl mx-auto text-center" aria-labelledby="recursos-por-onde-comecar">
+              <h2 id="recursos-por-onde-comecar" className="text-2xl font-heading font-bold text-foreground mb-3">
+                Por onde começar
+              </h2>
+              <p className="text-muted-foreground leading-relaxed mb-3">
+                Se você é corretor e quer chegar à visita com um preço defendido por dados, comece pelo guia <Link to="/recursos/o-que-e-cma" className="text-primary hover:underline">o que é CMA</Link>, que explica a análise comparativa de mercado, e siga para <Link to="/recursos/como-avaliar-um-imovel" className="text-primary hover:underline">como avaliar um imóvel</Link>.
+              </p>
+              <p className="text-muted-foreground leading-relaxed">
+                Para conversar com o proprietário, veja <Link to="/recursos/como-justificar-o-preco-ao-proprietario" className="text-primary hover:underline">como justificar o preço</Link> e o modelo de <Link to="/recursos/relatorio-de-avaliacao-imobiliaria-pdf" className="text-primary hover:underline">relatório de avaliação em PDF</Link>. Todos os guias são gratuitos e escritos para o dia a dia de quem vende e aluga imóveis. Quando quiser aplicar o que aprendeu, a AvaLuz calcula o valor de venda, o valor de aluguel, o estudo de mercado (CMA) e o relatório em PDF em poucos segundos, com os dados do imóvel que você informar. Cada guia traz passo a passo, tabelas de referência e exemplos práticos, com links para os conteúdos relacionados.
+              </p>
+            </section>
+
             <div className="grid sm:grid-cols-2 gap-6 mb-12">
               {articles.map((article) => {
                 const Icon = icons[article.icon];

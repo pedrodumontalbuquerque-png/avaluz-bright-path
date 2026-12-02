@@ -83,6 +83,30 @@ const Termos = () => {
 
               <section className="mb-8">
                 <h2 className="text-2xl font-heading font-semibold text-foreground mb-4">
+                  Resumo em linguagem simples
+                </h2>
+                <p className="text-muted-foreground leading-relaxed mb-4">
+                  Este resumo não substitui os termos acima, mas ajuda a entender o essencial antes de criar sua conta na AvaLuz.
+                </p>
+                <ul className="list-disc pl-6 text-muted-foreground space-y-2">
+                  <li>A AvaLuz entrega estimativas de valor de venda e de aluguel, estudo de mercado (CMA) e relatórios em PDF para corretores e imobiliárias.</li>
+                  <li>As estimativas se baseiam em dados de mercado e não são laudos oficiais de avaliação. Use-as como apoio à sua análise profissional.</li>
+                  <li>Cada conta é pessoal: mantenha seus dados de acesso em sigilo e não compartilhe o login com terceiros.</li>
+                  <li>Os planos pagos são mensais. Você pode cancelar quando quiser e continua com acesso até o fim do período já pago, sem multa.</li>
+                </ul>
+              </section>
+
+              <section className="mb-8">
+                <h2 className="text-2xl font-heading font-semibold text-foreground mb-4">
+                  Páginas relacionadas
+                </h2>
+                <p className="text-muted-foreground leading-relaxed">
+                  Veja como tratamos seus dados na <Link to="/privacidade" className="text-primary hover:underline">Política de Privacidade</Link>, conheça os <Link to="/#planos" className="text-primary hover:underline">planos e preços</Link>, leia os <Link to="/recursos" className="text-primary hover:underline">guias de avaliação imobiliária</Link> ou fale com a equipe na página de <Link to="/contato" className="text-primary hover:underline">contato</Link>.
+                </p>
+              </section>
+
+              <section className="mb-8">
+                <h2 className="text-2xl font-heading font-semibold text-foreground mb-4">
                   6. Contato
                 </h2>
                 <p className="text-muted-foreground leading-relaxed">

@@ -90,11 +90,14 @@ const homeSchema = [
   organizationSchema,
   websiteSchema,
   {
-    "@type": "SoftwareApplication",
+    // Service (e não SoftwareApplication): o Google exige aggregateRating/review para software, e não há avaliações verificáveis.
+    "@type": "Service",
     "@id": SOFTWARE_ID,
     name: "AvaLuz",
-    applicationCategory: "BusinessApplication",
-    operatingSystem: "Web",
+    serviceType: "Software de avaliação imobiliária e estudo de mercado (CMA)",
+    category: "Software como serviço (SaaS) para corretores e imobiliárias",
+    areaServed: { "@type": "Country", name: "Brasil" },
+    audience: { "@type": "Audience", audienceType: "Corretores de imóveis e imobiliárias" },
     inLanguage: "pt-BR",
     url: `${SITE_URL}/`,
     description:

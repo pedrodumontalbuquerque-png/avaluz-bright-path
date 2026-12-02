@@ -48,6 +48,9 @@ const testimonials = [
 export function TestimonialsSection() {
   const scrollRef = useRef<HTMLDivElement>(null);
   const [isPaused, setIsPaused] = useState(false);
+  // Duplicata do carrossel só no cliente: mantém o HTML prerenderizado enxuto (sem cards repetidos).
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
 
   useEffect(() => {
     const scrollContainer = scrollRef.current;
@@ -101,7 +104,7 @@ export function TestimonialsSection() {
         onMouseEnter={() => setIsPaused(true)}
         onMouseLeave={() => setIsPaused(false)}
       >
-        {[...testimonials, ...testimonials].map((testimonial, index) => (
+        {(mounted ? [...testimonials, ...testimonials] : testimonials).map((testimonial, index) => (
           <motion.div
             key={`${testimonial.id}-${index}`}
             aria-hidden={index >= testimonials.length ? true : undefined}

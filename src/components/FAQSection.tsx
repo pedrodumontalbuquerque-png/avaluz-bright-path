@@ -88,7 +88,7 @@ export function FAQSection() {
                 <AccordionTrigger className="text-left font-medium text-primary-foreground hover:text-accent py-5 [&[data-state=open]>svg]:text-accent">
                   {faq.question}
                 </AccordionTrigger>
-                <AccordionContent className="text-primary-foreground/70 pb-5 leading-relaxed">
+                <AccordionContent forceMount className="text-primary-foreground/70 pb-5 leading-relaxed">
                   {faq.answer}
                 </AccordionContent>
               </AccordionItem>
