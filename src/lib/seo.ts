@@ -24,7 +24,7 @@ export const organizationSchema = {
   url: `${SITE_URL}/`,
   logo: {
     "@type": "ImageObject",
-    url: `${SITE_URL}/favicon.png`,
+    url: `${SITE_URL}/logo-avaluz.png`,
     width: 500,
     height: 500,
   },

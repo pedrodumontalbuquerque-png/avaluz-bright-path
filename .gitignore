@@ -23,3 +23,6 @@ dist-ssr
 *.sln
 *.sw?
 dist-server
+
+# Estudo de mercado original (o PDF não deve ir para o repositório nem para o site)
+Estudo de mercado*.pdf

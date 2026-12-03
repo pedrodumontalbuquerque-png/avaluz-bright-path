@@ -7,6 +7,7 @@ import avaluzLogo from "@/assets/avaluz-logo.webp";
 
 const navLinks = [
   { label: "Como Funciona", href: "/#como-funciona" },
+  { label: "Estudo de Mercado", href: "/#estudo-de-mercado" },
   { label: "O que você recebe", href: "/#beneficios" },
   { label: "Planos", href: "/#planos" },
   { label: "Guias", href: "/recursos" },

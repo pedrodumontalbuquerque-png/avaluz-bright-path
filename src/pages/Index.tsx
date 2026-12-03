@@ -4,6 +4,7 @@ import { APP_URL, SITE_URL, ORG_ID, SOFTWARE_ID, WEBSITE_ID, organizationSchema,
 import { Header } from "@/components/Header";
 import { HeroSection } from "@/components/HeroSection";
 import { HowItWorks } from "@/components/HowItWorks";
+import { EstudoMercadoSection } from "@/components/EstudoMercadoSection";
 import { BenefitsSection } from "@/components/BenefitsSection";
 import { WhySection } from "@/components/WhySection";
 import { TestimonialsSection } from "@/components/TestimonialsSection";
@@ -137,6 +138,7 @@ const Index = () => {
         <main>
           <HeroSection />
           <HowItWorks />
+          <EstudoMercadoSection />
           <BenefitsSection />
           <WhySection />
           <TestimonialsSection />
